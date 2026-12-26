@@ -1,0 +1,24 @@
+
+{% extends 'listings/base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<h1>PG Details</h1>
+
+<h3>{{ pg.name }}</h3>
+
+<p><strong>PG ID:</strong> {{ pg.id }}</p>
+<p><strong>Location:</strong> {{ pg.location }}</p>
+<p><strong>Monthly Rent:</strong> ₹{{ pg.rent }}</p>
+
+<button id="yearlyBtn" data-rent="{{ pg.rent }}">
+    Show yearly rent
+</button>
+
+<p id="yearlyResult"></p>
+
+<script src="{% static 'listings/js/yearly_rent.js' %}"></script>
+
+{% endblock %}
